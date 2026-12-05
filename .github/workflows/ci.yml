@@ -1,0 +1,21 @@
+name: SMART-TV-2.0 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run workspace integrity tests
+        run: python -B tests/test_workspace.py -v
+      - name: Run PowerShell dry-run and safety fixture tests
+        shell: pwsh
+        run: ./tests/test_scripts_dryrun.ps1

@@ -11,25 +11,33 @@ class TestWorkspace(unittest.TestCase):
         required = [
             "docs", "research", "diagnostics/device-detection", "diagnostics/network",
             "diagnostics/performance", "scripts/backup", "scripts/debloat",
-            "scripts/performance", "launcher", "network", "cloud", "dashboard",
-            "backups", "reports", "tests",
+            "scripts/performance", "scripts/recovery", "launcher", "network",
+            "cloud", "dashboard", "reports", "tests",
         ]
         for rel in required:
             self.assertTrue((ROOT / rel).is_dir(), f"Missing directory: {rel}")
 
     def test_profile_safe_defaults(self):
-        profile = json.loads((ROOT / "cloud/profiles/realme-ai-pont-tv11.template.json").read_text(encoding="utf-8"))
+        template = json.loads(
+            (ROOT / "cloud/profiles/realme-ai-pont-tv11.template.json").read_text(encoding="utf-8")
+        )
+        verified = json.loads(
+            (ROOT / "cloud/profiles/realme-ai-pont-tv11.verified.json").read_text(encoding="utf-8")
+        )
         schema = json.loads((ROOT / "cloud/config.schema.json").read_text(encoding="utf-8"))
         for key in schema["required"]:
-            self.assertIn(key, profile)
-        self.assertTrue(profile["launcher"]["keep_stock_launcher"])
-        self.assertEqual(profile["debloat"]["mode"], "dry_run")
-        self.assertIn("com.google.android.gms", profile["debloat"]["never_touch"])
-        self.assertIn("com.android.vending", profile["debloat"]["never_touch"])
+            self.assertIn(key, template)
+            self.assertIn(key, verified)
+        self.assertTrue(template["launcher"]["keep_stock_launcher"])
+        self.assertEqual(template["debloat"]["mode"], "dry_run")
+        self.assertIn("com.google.android.gms", template["debloat"]["never_touch"])
+        self.assertIn("com.android.vending", template["debloat"]["never_touch"])
 
-    def test_reports_generated(self):
-        self.assertTrue((ROOT / "reports/environment-check.json").is_file())
-        self.assertTrue((ROOT / "reports/network-benchmark.json").is_file())
+    def test_recovery_scripts_have_no_hardcoded_lan_ips(self):
+        for ps1 in (ROOT / "scripts/recovery").glob("*.ps1"):
+            text = ps1.read_text(encoding="utf-8")
+            self.assertNotIn("10.237.", text, f"Hardcoded LAN IP found in {ps1.name}")
+            self.assertNotIn("D:\\SMART-TV-2.0", text, f"Hardcoded local path found in {ps1.name}")
 
 
 if __name__ == "__main__":

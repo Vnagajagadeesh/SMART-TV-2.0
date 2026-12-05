@@ -1,7 +1,7 @@
 # Disabled Package Reconciliation Report
 
 - **Date**: 2026-12-05
-- **Target**: `10.237.133.25:5555`
+- **Target**: `<TV_LAN_IP>:5555`
 - **Actual `pm list packages -d` Count**: **11**
 - **Discrepancy Explanation**: There is **no** unauthorized disabling. `5` packages were **already disabled on the TV** before SMART TV 2.0 made any changes (verified in our earliest pre-change backup `backups/20261205-142838/packages-disabled.txt`), and `6` packages were reversibly disabled (`pm disable-user --user 0`) during our personalized optimization phase (`5 + 6 = 11`).
 
@@ -23,9 +23,9 @@
 
 | Package | User 0 State (`dumpsys`) | Restore Command |
 |---|---|---|
-| `tv.anoki.acr.controller` | `enabled=3` (`DISABLED_USER`) | `adb -s 10.237.133.25:5555 shell pm enable --user 0 tv.anoki.acr.controller` |
-| `com.google.android.tvrecommendations` | `enabled=3` (`DISABLED_USER`) | `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.google.android.tvrecommendations` |
-| `com.homwee.store` | `enabled=3` (`DISABLED_USER`) | `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.homwee.store` |
-| `com.homwee.help` | `enabled=3` (`DISABLED_USER`) | `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.homwee.help` |
-| `com.google.android.feedback` | `enabled=3` (`DISABLED_USER`) | `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.google.android.feedback` |
-| `com.google.android.play.games` | `enabled=3` (`DISABLED_USER`) | `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.google.android.play.games` |
+| `tv.anoki.acr.controller` | `enabled=3` (`DISABLED_USER`) | `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 tv.anoki.acr.controller` |
+| `com.google.android.tvrecommendations` | `enabled=3` (`DISABLED_USER`) | `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.google.android.tvrecommendations` |
+| `com.homwee.store` | `enabled=3` (`DISABLED_USER`) | `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.homwee.store` |
+| `com.homwee.help` | `enabled=3` (`DISABLED_USER`) | `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.homwee.help` |
+| `com.google.android.feedback` | `enabled=3` (`DISABLED_USER`) | `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.google.android.feedback` |
+| `com.google.android.play.games` | `enabled=3` (`DISABLED_USER`) | `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.google.android.play.games` |

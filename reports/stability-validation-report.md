@@ -2,7 +2,7 @@
 
 - **Date**: 2026-12-05
 - **Device**: Realme AI PONT (`DVB91RM` / `ikebukuro`), Android TV `11` (`RTO2.250804.001`)
-- **Endpoint**: `10.237.133.25:5555`
+- **Endpoint**: `<TV_LAN_IP>:5555`
 - **Profile Verified**: [my-personal-tv-profile.json](file:///d:/SMART-TV-2.0/cloud/profiles/my-personal-tv-profile.json) (accurately reflects the 24-hour `usagestats` limitation and all 6 disabled packages)
 
 ## 1. Home Navigation Validation (5-Second Settle Wait) — 4/4 Passed
@@ -32,12 +32,12 @@
 
 ## 4. Disabled Packages (6) & Individual Restoration Commands
 
-1. `tv.anoki.acr.controller` -> `adb -s 10.237.133.25:5555 shell pm enable --user 0 tv.anoki.acr.controller`
-2. `com.google.android.tvrecommendations` -> `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.google.android.tvrecommendations`
-3. `com.homwee.store` -> `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.homwee.store`
-4. `com.homwee.help` -> `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.homwee.help`
-5. `com.google.android.feedback` -> `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.google.android.feedback`
-6. `com.google.android.play.games` -> `adb -s 10.237.133.25:5555 shell pm enable --user 0 com.google.android.play.games`
+1. `tv.anoki.acr.controller` -> `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 tv.anoki.acr.controller`
+2. `com.google.android.tvrecommendations` -> `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.google.android.tvrecommendations`
+3. `com.homwee.store` -> `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.homwee.store`
+4. `com.homwee.help` -> `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.homwee.help`
+5. `com.google.android.feedback` -> `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.google.android.feedback`
+6. `com.google.android.play.games` -> `adb -s <TV_LAN_IP>:5555 shell pm enable --user 0 com.google.android.play.games`
 
 Full rollback scripts:
 - [rollback-personal-opt.ps1](file:///d:/SMART-TV-2.0/scripts/recovery/rollback-personal-opt.ps1) (`-Execute`)

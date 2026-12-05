@@ -1,7 +1,7 @@
 # Phase 1 Read-Only TV Diagnostics Summary
 
 - **Collected At**: 2026-12-05
-- **Target**: `10.237.133.25:5555` *(serial/MAC/BT identifiers excluded)*
+- **Target**: `<TV_LAN_IP>:5555` *(serial/MAC/BT identifiers excluded)*
 - **Raw Output**: [phase1-tv-diagnostics.txt](file:///d:/SMART-TV-2.0/reports/phase1-tv-diagnostics.txt)
 - **Command Status**: **All 7 read-only diagnostic groups succeeded** (0 failed commands).
 

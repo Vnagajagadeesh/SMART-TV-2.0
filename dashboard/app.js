@@ -1,3 +1,12 @@
+function escapeHtml(val) {
+  return String(val ?? "Unknown")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 async function loadJson(path) {
   try {
     const res = await fetch(path, { cache: "no-store" });
@@ -9,16 +18,21 @@ async function loadJson(path) {
 }
 
 function renderKV(el, pairs) {
-  el.innerHTML = pairs.map(([k, v]) => `<dt>${k}</dt><dd>${v ?? "Unknown"}</dd>`).join("");
+  if (!el) return;
+  el.innerHTML = pairs
+    .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v ?? "Unknown")}</dd>`)
+    .join("");
 }
 
 async function init() {
-  const [env, tv, net, profile] = await Promise.all([
+  const [env, tv, net, verifiedProfile, templateProfile] = await Promise.all([
     loadJson("../reports/environment-check.json"),
     loadJson("../reports/device-diagnostics.json"),
     loadJson("../reports/network-benchmark.json"),
+    loadJson("../cloud/profiles/realme-ai-pont-tv11.verified.json"),
     loadJson("../cloud/profiles/realme-ai-pont-tv11.template.json")
   ]);
+  const profile = verifiedProfile || templateProfile;
 
   const pill = document.getElementById("connection-pill");
   if (tv) {
@@ -27,15 +41,19 @@ async function init() {
   } else if (env && env.adb_found) {
     pill.textContent = "ADB Ready · Awaiting TV Connection";
   } else {
-    pill.textContent = "ADB Missing · Read-Only Local Mode";
+    pill.textContent = "Read-Only Local Mode · Run Diagnostics to Populate";
   }
 
   if (env) {
     renderKV(document.getElementById("env-details"), [
       ["Host OS", env.os],
       ["ADB Found", env.adb_found ? `Yes (${env.adb_path})` : "No (Install required)"],
-      ["Laptop IPv4", env.active_ipv4?.map(a => `${a.IPAddress}/${a.PrefixLength}`).join(", ")],
+      ["Active IPv4", env.active_ipv4?.map(a => `${a.IPAddress}/${a.PrefixLength}`).join(", ")],
       ["Checked At", env.timestamp]
+    ]);
+  } else {
+    renderKV(document.getElementById("env-details"), [
+      ["Status", "Run diagnostics/device-detection/check-environment.ps1 to populate"]
     ]);
   }
 
@@ -47,6 +65,10 @@ async function init() {
       ["CPU ABIs", tv.device?.cpu_abis],
       ["Default Home", tv.default_home],
       ["Packages", `${tv.package_counts?.total} total / ${tv.package_counts?.disabled} disabled`]
+    ]);
+  } else {
+    renderKV(document.getElementById("tv-details"), [
+      ["Status", "Run diagnostics/device-detection/tv-read-only-diagnostics.ps1 to populate"]
     ]);
   }
 
@@ -60,17 +82,17 @@ async function init() {
 
     document.getElementById("policy-summary").innerHTML = `
       <p style="margin-bottom:10px;color:#9aa4b5">
-        Profile: <strong>${profile.profile_id}</strong> · Debloat Mode: <strong>${profile.debloat.mode}</strong> ·
-        Protected Packages: <strong>${profile.debloat.never_touch.length}</strong>
+        Profile: <strong>${escapeHtml(profile.profile_id)}</strong> · Debloat Mode: <strong>${escapeHtml(profile.debloat.mode)}</strong> ·
+        Protected Packages: <strong>${escapeHtml(profile.debloat.never_touch.length)}</strong>
       </p>`;
   }
 
   if (net) {
     const dnsRows = (net.dns_tests || []).map(d =>
-      `<tr><td>${d.resolver}</td><td>${d.server}</td><td>${d.avg_ms ?? "N/A"} ms</td><td>${d.failures}</td></tr>`
+      `<tr><td>${escapeHtml(d.resolver)}</td><td>${escapeHtml(d.server)}</td><td>${escapeHtml(d.avg_ms ?? "N/A")} ms</td><td>${escapeHtml(d.failures)}</td></tr>`
     ).join("");
     const pingRows = (net.ping_tests || []).map(p =>
-      `<tr><td>${p.label}</td><td>${p.host}</td><td>${p.avg_ms ?? "N/A"} ms (min ${p.min_ms}/max ${p.max_ms})</td><td>${p.loss_pct}%</td></tr>`
+      `<tr><td>${escapeHtml(p.label)}</td><td>${escapeHtml(p.host)}</td><td>${escapeHtml(p.avg_ms ?? "N/A")} ms (min ${escapeHtml(p.min_ms)}/max ${escapeHtml(p.max_ms)})</td><td>${escapeHtml(p.loss_pct)}%</td></tr>`
     ).join("");
     document.getElementById("network-table").innerHTML = `
       <table>

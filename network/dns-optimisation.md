@@ -1,6 +1,6 @@
 # Network & DNS Optimisation Analysis
 
-## Measured Baseline (2026-12-05, Windows 11 on Home Wi-Fi `10.237.133.175/24`)
+## Measured Baseline (2026-12-05, Windows 11 on Local Home Wi-Fi)
 
 From `reports/network-benchmark.json`:
 
@@ -12,7 +12,7 @@ From `reports/network-benchmark.json`:
 | **System / DHCP (ISP)** | `DHCP/System` | **673.60 ms** | Experienced a `2577.12 ms` stall on `youtube.com` |
 
 Ping latency & packet loss:
-- Default Gateway (`10.237.133.116`): `3.83 ms` avg, `0%` loss
+- Default Gateway (`<GATEWAY_LAN_IP>`): `3.83 ms` avg, `0%` loss
 - YouTube (`youtube.com`): `38.67 ms` avg, `0%` loss
 - JioHotstar (`hotstar.com`): `33.67 ms` avg, `0%` loss
 

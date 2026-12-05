@@ -10,7 +10,7 @@
 | Operating System | Android TV OS 11 | TV Settings |
 | Software Version | V2.00048 | TV Settings |
 | Network | Home Wi-Fi | User report |
-| Previous Local IPv4 | `10.237.133.25` | TV Settings *(may change via DHCP)* |
+| Previous Local IPv4 | `<TV_LAN_IP>` | TV Settings *(DHCP-assigned)* |
 
 ## Observed Pre-Installed Applications
 

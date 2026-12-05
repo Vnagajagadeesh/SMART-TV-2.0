@@ -2,7 +2,7 @@
 
 - **Date**: 2026-12-05
 - **Device**: Realme AI PONT (`DVB91RM` / `ikebukuro`), Android TV `11` (`RTO2.250804.001`)
-- **Endpoint**: `10.237.133.25:5555`
+- **Endpoint**: `<TV_LAN_IP>:5555`
 - **Updated Project Completion**: **~85%** *(remaining ~15% is optional debloating, DNS/Wi-Fi tuning, and cloud deployment)*
 
 ## 1. Actions Completed
