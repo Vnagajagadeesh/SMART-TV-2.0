@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "realme-atv-ai-pont-tv11-verified",
+  "target_device": {
+    "brand": "realme",
+    "production_name": "ATV AI-PONT",
+    "model": "AI PONT",
+    "product_name": "DVB91RM",
+    "device_codename": "ikebukuro",
+    "board": "m5621",
+    "android_version": "11",
+    "software_version": "RTO2.250804.001"
+  },
+  "launcher": {
+    "package": "dev.plume",
+    "version": "1.8",
+    "apk_sha256": "dec44bc1e0b3bcf97063bb4f3b0a1f920356148fc4b3693e5d4a8ca21ef1ca93",
+    "keep_stock_launcher": true,
+    "home_strategy": "accessibility_service"
+  },
+  "performance": {
+    "window_animation_scale": 0.5,
+    "transition_animation_scale": 0.5,
+    "animator_duration_scale": 0.5
+  },
+  "debloat": {
+    "mode": "dry_run",
+    "disable_candidates": [
+      "tv.anoki.acr.controller",
+      "com.google.android.feedback",
+      "com.google.android.play.games",
+      "com.homwee.store",
+      "com.homwee.help"
+    ],
+    "optional_if_using_plume": [
+      "com.google.android.tvrecommendations"
+    ],
+    "never_touch": [
+      "android",
+      "com.android.systemui",
+      "com.android.tv.settings",
+      "com.android.providers.tv",
+      "com.android.vending",
+      "com.google.android.gms",
+      "com.google.android.gsf",
+      "com.google.android.tvlauncher",
+      "com.google.android.apps.mediashell",
+      "com.google.android.katniss",
+      "com.google.android.tv.remote.service",
+      "com.mediatek.tvinput",
+      "com.mediatek.tv.service",
+      "com.mediatek.network",
+      "com.mediatek.autopair",
+      "com.mediatek.wwtv.tvcenter",
+      "com.homwee.aipont",
+      "com.homwee.dmt.upgrade",
+      "com.homwee.synckey",
+      "com.android.bluetooth"
+    ]
+  },
+  "network": {
+    "recommended_dns": "9.9.9.9",
+    "secondary_dns": "8.8.8.8",
+    "fallback_dns": "1.1.1.1"
+  }
+}

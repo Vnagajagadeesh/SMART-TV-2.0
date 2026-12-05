@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "realme-atv-ai-pont-tv11-safe",
+  "target_device": {
+    "brand": "realme",
+    "production_name": "ATV AI-PONT",
+    "android_version": "11",
+    "software_version": "V2.00048"
+  },
+  "launcher": {
+    "package": "dev.plume",
+    "version": "1.8",
+    "keep_stock_launcher": true,
+    "home_strategy": "accessibility_service"
+  },
+  "performance": {
+    "window_animation_scale": 0.5,
+    "transition_animation_scale": 0.5,
+    "animator_duration_scale": 0.5
+  },
+  "debloat": {
+    "mode": "dry_run",
+    "disable_candidates": [],
+    "never_touch": [
+      "com.google.android.gms",
+      "com.android.vending",
+      "com.android.tv.settings",
+      "com.google.android.tvlauncher",
+      "com.google.android.apps.tv.launcherx",
+      "com.android.providers.tv"
+    ]
+  },
+  "network": {
+    "recommended_dns": "1.1.1.1",
+    "secondary_dns": "1.0.0.1"
+  }
+}

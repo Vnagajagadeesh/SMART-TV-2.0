@@ -1,0 +1,33 @@
+# Third-party binaries & SDK tools (download from official releases)
+tools/
+*.apk
+*.exe
+*.dll
+
+# Local device backups & personal/raw diagnostic dumps
+backups/
+reports/phase1-tv-diagnostics.txt
+reports/plume-home-after.png
+reports/device-diagnostics.json
+reports/environment-check.json
+reports/network-benchmark.json
+reports/performance-baseline.json
+reports/performance-before-after.json
+reports/home-screen-before-after.json
+reports/personal-usage-analysis.md
+cloud/profiles/my-personal-tv-profile.json
+
+# Credentials, keys & environment files
+.env
+.env.*
+*.key
+*.pem
+adbkey*
+
+# Python, logs & OS artifacts
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
