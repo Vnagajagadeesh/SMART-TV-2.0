@@ -48,6 +48,33 @@ class TestWorkspace(unittest.TestCase):
         self.assertIn("No benchmark report found yet", app_js)
         self.assertIn("escapeHtml", app_js)
 
+    def test_live_local_dashboard_http_security(self):
+        import importlib.util
+        import socketserver
+        import threading
+        import urllib.error
+        import urllib.request
+
+        spec = importlib.util.spec_from_file_location("serve_dashboard", ROOT / "dashboard/serve-dashboard.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with socketserver.TCPServer(("127.0.0.1", 0), mod.QuietHandler) as httpd:
+            port = httpd.server_address[1]
+            t = threading.Thread(target=httpd.serve_forever, daemon=True)
+            t.start()
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/dashboard/") as resp:
+                    self.assertEqual(resp.status, 200)
+                    self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
+                    self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+                    self.assertEqual(resp.headers.get("Cache-Control"), "no-store")
+                with self.assertRaises(urllib.error.HTTPError) as ctx:
+                    urllib.request.urlopen(f"http://127.0.0.1:{port}/reports/")
+                self.assertEqual(ctx.exception.code, 403)
+            finally:
+                httpd.shutdown()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,32 +13,35 @@
       <h1>SMART TV 2.0</h1>
       <p class="subtitle">realme ATV AI-PONT · Android TV OS 11 (V2.00048)</p>
     </div>
-    <div class="status-pill" id="connection-pill" aria-live="polite">Checking Local Agent...</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button type="button" id="refresh-btn" class="refresh-btn" onclick="init()">Refresh Status</button>
+      <div class="status-pill" id="connection-pill" aria-live="polite">Checking Local Agent...</div>
+    </div>
   </header>
 
   <main class="grid">
-    <section class="card glass">
+    <section class="card glass" tabindex="0">
       <h2>Device &amp; Environment</h2>
       <dl class="kv" id="env-details">
         <dt>Status</dt><dd>Loading...</dd>
       </dl>
     </section>
 
-    <section class="card glass">
+    <section class="card glass" tabindex="0">
       <h2>TV Hardware &amp; Firmware</h2>
       <dl class="kv" id="tv-details">
         <dt>ADB Diagnostics</dt><dd>Pending TV authorization &amp; approval</dd>
       </dl>
     </section>
 
-    <section class="card glass">
+    <section class="card glass" tabindex="0">
       <h2>Launcher &amp; Profile</h2>
       <dl class="kv" id="launcher-details">
         <dt>Primary Candidate</dt><dd>Plume Launcher v1.8 (dev.plume)</dd>
       </dl>
     </section>
 
-    <section class="card glass">
+    <section class="card glass" tabindex="0">
       <h2>Backup &amp; Recovery</h2>
       <dl class="kv" id="backup-details">
         <dt>Last Snapshot</dt><dd>None yet (run backup before changes)</dd>
@@ -46,12 +49,12 @@
       </dl>
     </section>
 
-    <section class="card glass wide">
+    <section class="card glass wide" tabindex="0">
       <h2>Network &amp; DNS Benchmark (Measured)</h2>
       <div id="network-table" class="table-wrap">Loading benchmark...</div>
     </section>
 
-    <section class="card glass wide">
+    <section class="card glass wide" tabindex="0">
       <h2>Debloat &amp; Performance Policy</h2>
       <div id="policy-summary" class="table-wrap">Loading profile...</div>
     </section>
