@@ -6,16 +6,11 @@ tools/
 
 # Local device backups & personal/raw diagnostic dumps
 backups/
+cloud/profiles/my-personal-tv-profile.json
+reports/personal-usage-analysis.md
 reports/phase1-tv-diagnostics.txt
 reports/plume-home-after.png
-reports/device-diagnostics.json
-reports/environment-check.json
-reports/network-benchmark.json
-reports/performance-baseline.json
-reports/performance-before-after.json
-reports/home-screen-before-after.json
-reports/personal-usage-analysis.md
-cloud/profiles/my-personal-tv-profile.json
+reports/*.json
 
 # Credentials, keys & environment files
 .env
