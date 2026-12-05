@@ -103,6 +103,9 @@ async function init() {
         <thead><tr><th>Endpoint</th><th>Host</th><th>Latency</th><th>Loss</th></tr></thead>
         <tbody>${pingRows}</tbody>
       </table>`;
+  } else {
+    document.getElementById("network-table").innerHTML =
+      `<p style="color:#9aa4b5">No benchmark report found yet. Run <code>diagnostics/network/network-benchmark.ps1</code> to populate results.</p>`;
   }
 }
 

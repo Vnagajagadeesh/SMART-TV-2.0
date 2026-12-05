@@ -39,6 +39,15 @@ class TestWorkspace(unittest.TestCase):
             self.assertNotIn("10.237.", text, f"Hardcoded LAN IP found in {ps1.name}")
             self.assertNotIn("D:\\SMART-TV-2.0", text, f"Hardcoded local path found in {ps1.name}")
 
+    def test_dashboard_and_server_hardening(self):
+        srv = (ROOT / "dashboard/serve-dashboard.py").read_text(encoding="utf-8")
+        self.assertIn("127.0.0.1", srv)
+        self.assertIn("X-Content-Type-Options", srv)
+        self.assertIn("list_directory", srv)
+        app_js = (ROOT / "dashboard/app.js").read_text(encoding="utf-8")
+        self.assertIn("No benchmark report found yet", app_js)
+        self.assertIn("escapeHtml", app_js)
+
 
 if __name__ == "__main__":
     unittest.main()
